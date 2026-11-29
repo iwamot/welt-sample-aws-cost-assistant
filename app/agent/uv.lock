@@ -1734,14 +1734,14 @@ wheels = [
 
 [[package]]
 name = "welt-io-strands"
-version = "0.10.6"
+version = "0.10.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "strands-agents" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/7f/f42b25f35ec726cc1d5953eb8209110c1aa5e7715b3d66e6399c962933a9/welt_io_strands-0.10.6.tar.gz", hash = "sha256:576ad15bd64c053062f299a189ce43ec56e1ab64b73c91a9f7309468e97d3513", size = 32411, upload-time = "2026-11-29T01:53:25.086Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/1b/fde9cb6b8533daff2c1e18e5e3c7d11539d76ea1f4f85ca292baf6893cd2/welt_io_strands-0.10.7.tar.gz", hash = "sha256:bcd5a71451c5f0878ba1b4f9ce59f0f3659830b285ab5dfa86a6a1d3c0012f91", size = 32508, upload-time = "2026-11-29T10:28:32.155Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/90/8e/dc934ecce581c548d973efca35d27ede4c9c34aafc5043e6f746a90635a0/welt_io_strands-0.10.6-py3-none-any.whl", hash = "sha256:8f8855c0730daafc8b6c51985febc47b8ddabc03d0a4b06325f6a7778bf9cd08", size = 17038, upload-time = "2026-11-29T01:53:23.959Z" },
+    { url = "https://files.pythonhosted.org/packages/44/c2/0ba766b0e2a985a9ddb04c755f1d5d94d36689714510719eda0c649baf60/welt_io_strands-0.10.7-py3-none-any.whl", hash = "sha256:494258ee45e65c15cdfbe5c0831db11936f90e47667752d0893141fd97458585", size = 17111, upload-time = "2026-11-29T10:28:30.808Z" },
 ]
 
 [[package]]
@@ -1765,7 +1765,7 @@ requires-dist = [
     { name = "bedrock-agentcore", specifier = "==1.28.0" },
     { name = "mcp-proxy-for-aws", specifier = "==1.8.0" },
     { name = "strands-agents", specifier = "==1.68.0" },
-    { name = "welt-io-strands", specifier = "==0.10.6" },
+    { name = "welt-io-strands", specifier = "==0.10.7" },
 ]
 
 [package.metadata.requires-dev]
