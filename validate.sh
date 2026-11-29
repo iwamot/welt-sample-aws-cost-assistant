@@ -23,7 +23,7 @@ ruff format
 ty check --error-on-warning
 
 # TypeScript and JavaScript: the CDK app and the Welt download script
-biome check --write
+biome check --write --error-on-warnings
 
 # CDK: synth needs an account ID but no credentials. Hiding the local credentials
 # makes the CLI use the placeholder, so the template is the same everywhere and
