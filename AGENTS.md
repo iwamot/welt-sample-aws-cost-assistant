@@ -8,7 +8,7 @@ This repository is a sample of a Slack assistant that answers questions about AW
 
 ## Quoted code
 
-The README and a hands-on article quote parts of this repository: `new_agent` and the `async with` block in `app/agent/main.py`, the Cedar policy statement in `agentcore/cdk/lib/cdk-stack.ts`, the Slack app manifest, and the deployment and cleanup steps. Keep their behavior when you change them. When a change alters what they show, say so in the pull request.
+The README and a hands-on article quote parts of this repository: `new_agent` in `app/agent/main.py`, the Cedar policy statement in `agentcore/cdk/lib/cdk-stack.ts`, the Slack app manifest, and the deployment and cleanup steps. Keep their behavior when you change them. When a change alters what they show, say so in the pull request.
 
 ## Checks
 
