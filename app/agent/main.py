@@ -1,31 +1,20 @@
-"""Stream AWS cost answers from AgentCore Runtime to Welt."""
+"""Stream AWS cost answers from AgentCore Runtime to Welt over AG-UI."""
 
 import os
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
-from typing import TypedDict
 
-from bedrock_agentcore.runtime import BedrockAgentCoreApp
+import uvicorn
+from ag_ui_strands import StrandsAgent, add_strands_fastapi_endpoint
+from fastapi import FastAPI
 from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
 from mcp_proxy_for_aws.utils import get_service_name_and_region_from_endpoint
 from strands import Agent
 from strands.injection.types import InjectionContext
 from strands.models import BedrockModel, CacheConfig
-from strands.tools.mcp import MCPClient
+from strands.tools.mcp import MCPAgentTool, MCPClient
 from strands.vended_plugins.context_injector import ContextInjector
-from welt_io_strands import renderable_events, start_reply
 
-app = BedrockAgentCoreApp()
 DEFAULT_MODEL_ID = "global.anthropic.claude-sonnet-4-6"
-
-
-class WeltMessage(TypedDict):
-    role: str
-    content: list[dict[str, object]]
-
-
-class WeltPayload(TypedDict):
-    messages: list[WeltMessage]
 
 
 def gateway_client(url: str) -> MCPClient:
@@ -55,18 +44,48 @@ def today(context: InjectionContext) -> str:
     return f"<today>{datetime.now(UTC).date().isoformat()} (UTC)</today>"
 
 
-def new_agent(model: BedrockModel, gateway: MCPClient, prompt: str) -> Agent:
+def gateway_tools(gateway: MCPClient) -> list[MCPAgentTool]:
+    """List the tools that the Gateway's Cedar policy lets the agent see, page by page."""
+    tools: list[MCPAgentTool] = []
+    token = None
+    while True:
+        page = gateway.list_tools_sync(token)
+        tools.extend(page)
+        token = page.pagination_token
+        if token is None:
+            return tools
+
+
+def new_agent(model: BedrockModel, tools: list[MCPAgentTool], prompt: str) -> Agent:
     return Agent(
         model=model,
         system_prompt=prompt,
-        tools=[gateway],
-        plugins=[ContextInjector(today)],
+        tools=[*tools],
         callback_handler=None,
     )
 
 
-@app.entrypoint
-async def invoke(payload: WeltPayload) -> AsyncIterator[dict[str, object]]:
+def new_app(agent: Agent) -> FastAPI:
+    app = FastAPI()
+    # ag-ui-strands builds an agent for each AG-UI thread from this one, with its
+    # model, system prompt, and tools, and gives it the plugins passed here.
+    add_strands_fastapi_endpoint(
+        app,
+        StrandsAgent(
+            agent, name="welt_cost_assistant", plugins=[ContextInjector(today)]
+        ),
+        "/invocations",
+    )
+
+    @app.get("/ping")
+    def ping() -> dict[str, str]:
+        """Tell AgentCore Runtime that the agent is up, in the wording it reads."""
+        return {"status": "Healthy"}
+
+    return app
+
+
+if __name__ == "__main__":
     # The system prompt, the tool definitions, and earlier messages stay the same from
     # call to call, so the model caches them.
     model = BedrockModel(
@@ -77,12 +96,9 @@ async def invoke(payload: WeltPayload) -> AsyncIterator[dict[str, object]]:
     )
     gateway = gateway_client(os.environ["AGENTCORE_GATEWAY_TOOLS_URL"])
     prompt = system_prompt(os.environ["AWS_READ_ACTIONS"])
-    async with new_agent(model, gateway, prompt) as agent:
-        async for event in renderable_events(
-            start_reply(agent, dict(payload)), agent=agent
-        ):
-            yield event
-
-
-if __name__ == "__main__":
-    app.run()
+    # The Gateway connection stays open for as long as the server runs.
+    with gateway:
+        agent = new_agent(model, gateway_tools(gateway), prompt)
+        # AgentCore Runtime reaches the agent from outside its container, on port
+        # 8080, so the stack sets HOST to listen on every interface there.
+        uvicorn.run(new_app(agent), host=os.environ.get("HOST", "127.0.0.1"), port=8080)

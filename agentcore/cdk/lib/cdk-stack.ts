@@ -117,6 +117,8 @@ export class AgentCoreStack extends Stack {
       deliverySourceName: gatewayLogSource.ref,
       deliveryDestinationArn: gatewayLogDestination.attrArn,
     });
+    // Runtime reaches the agent from outside its container.
+    agent.addEnvironmentVariable('HOST', '0.0.0.0');
     // The agent calls the model in the Runtime's Region unless MODEL_REGION is set at
     // deploy time. Without MODEL_ID, the agent uses its own default model.
     agent.addEnvironmentVariable('MODEL_REGION', process.env.MODEL_REGION || this.region);

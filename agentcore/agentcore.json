@@ -9,6 +9,7 @@
       "entrypoint": "main.py",
       "codeLocation": "app/agent",
       "runtimeVersion": "PYTHON_3_14",
+      "protocol": "AGUI",
       "instrumentation": {
         "enableOtel": false
       }
