@@ -32,7 +32,7 @@ biome check --write --error-on-warnings
 (
   cd agentcore/cdk
   npm ci --no-fund
-  npm audit
+  osv-scanner scan source --lockfile package-lock.json
   rm -rf cdk.out
   env -u TARGET_NAME -u STACK_REGION -u MODEL_ID -u MODEL_REGION \
     -u AWS_PROFILE -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN \
