@@ -1,0 +1,7 @@
+# minimatch 11.0.9 is bundled in aws-cdk-lib 2.278.0, so an override cannot
+# replace it. Remove this once an aws-cdk-lib release bundles minimatch 11.0.10
+# or later.
+[[IgnoredVulns]]
+id = "GHSA-3924-r96c-gp9w"
+ignoreUntil = 2027-01-15
+reason = "No aws-cdk-lib release bundles minimatch 11.0.10 or later yet"
