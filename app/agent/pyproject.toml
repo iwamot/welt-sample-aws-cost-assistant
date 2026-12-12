@@ -7,7 +7,7 @@ dependencies = [
     "fastapi==0.167.0",
     "mcp-proxy-for-aws==1.8.0",
     "strands-agents==1.69.0",
-    "uvicorn==0.55.0",
+    "uvicorn==0.56.0",
 ]
 
 [dependency-groups]
