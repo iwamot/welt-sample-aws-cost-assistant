@@ -11,7 +11,7 @@ locked = true
 [tools]
 python = "3.14.11"
 node = "26.15.0"
-biome = "2.6.10"
+biome = "2.6.11"
 "aqua:astral-sh/ruff" = "0.17.7"
 "aqua:astral-sh/ty" = "1.4.0"
 "aqua:astral-sh/uv" = "0.13.15"
