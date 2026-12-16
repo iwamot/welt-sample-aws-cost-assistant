@@ -6,7 +6,7 @@ dependencies = [
     "ag-ui-strands==1.2.0",
     "fastapi==0.168.1",
     "mcp-proxy-for-aws==1.8.0",
-    "strands-agents==1.69.0",
+    "strands-agents==1.70.0",
     "uvicorn==0.57.0",
 ]
 
@@ -15,6 +15,8 @@ dev = ["pip-licenses==6.0.2"]
 
 [tool.uv]
 exclude-newer = "1 day"
+# strands-agents gets no cooldown, so its updates land as soon as they are released.
+exclude-newer-package = { strands-agents = "0 days" }
 
 [tool.uv.audit]
 # Check the locked packages against OSV malware advisories before any sync
