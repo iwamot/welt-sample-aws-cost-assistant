@@ -745,7 +745,7 @@ wheels = [
 
 [[package]]
 name = "mcp-proxy-for-aws"
-version = "2.0.1"
+version = "2.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
@@ -753,9 +753,9 @@ dependencies = [
     { name = "fastmcp" },
     { name = "httpx2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8a/2c/cac2f8ee9d68dfd2d43a262c68c397ba735547a478e19afbdd2b326eefb4/mcp_proxy_for_aws-2.0.1.tar.gz", hash = "sha256:d54640ac98dfa3798569232e90a6f9798a1c6f61977b2636b925e9c1e369c721", size = 354881, upload-time = "2026-12-08T14:46:20.175Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4b/b5/b26e1796bbbbc11111f246f8cbfd05e75655d5b0c72e1c0cfbfb1d6e921b/mcp_proxy_for_aws-2.0.3.tar.gz", hash = "sha256:dbcfdea551068ec7a37fefecf4e566a2ec86d20116eb1147658e274206bad9cf", size = 356005, upload-time = "2026-12-23T10:40:03.163Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/d0/e91b963baca87c3c1922f0e4095095e555e3c63872269afe8afc8d5760c8/mcp_proxy_for_aws-2.0.1-py3-none-any.whl", hash = "sha256:3890df1aca5076e4ab8c316a58c67573ef51d2cbbb05d234b6803342a07c2e90", size = 47146, upload-time = "2026-12-08T14:46:19.102Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/2a/ae3d8f4a90d04221e903ae2a11e22202c8c045cb8fda710a5749872f24f7/mcp_proxy_for_aws-2.0.3-py3-none-any.whl", hash = "sha256:8be7a8ea026a237d5b03ed038ce9994114d95f04ac4e520152b6f4079323d61f", size = 47390, upload-time = "2026-12-23T10:40:02.075Z" },
 ]
 
 [[package]]
@@ -1748,7 +1748,7 @@ dev = [
 requires-dist = [
     { name = "ag-ui-strands", specifier = "==1.2.0" },
     { name = "fastapi", specifier = "==0.168.4" },
-    { name = "mcp-proxy-for-aws", specifier = "==2.0.1" },
+    { name = "mcp-proxy-for-aws", specifier = "==2.0.3" },
     { name = "strands-agents", specifier = "==1.70.0" },
     { name = "uvicorn", specifier = "==0.58.0" },
 ]
