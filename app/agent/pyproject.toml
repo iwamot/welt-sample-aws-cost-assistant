@@ -6,7 +6,7 @@ dependencies = [
     "ag-ui-strands==1.2.0",
     "fastapi==0.168.4",
     "mcp-proxy-for-aws==2.0.3",
-    "strands-agents==1.70.0",
+    "strands-agents==1.71.0",
     "uvicorn==0.58.0",
 ]
 
