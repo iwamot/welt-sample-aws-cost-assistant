@@ -106,7 +106,7 @@ To ask a follow-up question, reply in the same thread; you don't need to mention
 ./validate.sh
 ```
 
-The script uses [mise](https://mise.jdx.dev/) to install the pinned tools, including the Python version that AgentCore Runtime runs. It audits the dependencies and checks their licenses, lints and type-checks the code, synthesizes the stack with a placeholder account ID, which needs no AWS credentials, and runs the tests. The tests cover how the agent builds its system prompt, and check the synthesized template for the Cedar policy's tools, the policy engine's ENFORCE mode, the IAM permissions of the Gateway and the agent, and the delivery of the Gateway's logs. They also check that the link to Slack's app-creation screen carries the manifest in `deploy/slack-manifest.yml`.
+The script uses [mise](https://mise.jdx.dev/) to install the pinned tools, including the Python version that AgentCore Runtime runs. It audits the dependencies and checks their licenses, lints and type-checks the code, synthesizes the stack with a placeholder account ID, which needs no AWS credentials, and runs the tests. The tests cover how the agent builds its system prompt and lists the Gateway's tools, and check the synthesized template for the Cedar policy's tools, the policy engine's ENFORCE mode, the IAM permissions of the Gateway and the agent, and the delivery of the Gateway's logs.
 
 To run the agent's test on Python 3.12 or 3.13, which AgentCore Runtime and the dependencies also support, set the version for `uv`:
 
