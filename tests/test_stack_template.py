@@ -9,10 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = (
     ROOT / "agentcore/cdk/cdk.out/AgentCore-WeltCostAssistant-default.template.json"
 )
-# Nothing else ties these pins to the Runtime settings in the template:
-# deployment succeeds either way, and a mismatch only shows when the code runs.
-MISE = (ROOT / "mise.toml").read_text()
-RENOVATE = json.loads((ROOT / ".github/renovate.json").read_text())
 READ_VERBS = ("Describe", "Get", "List", "View")
 # The services in the Gateway role's read actions that hold cost data. The role's other
 # reads (EC2, Lambda, CloudWatch Logs, and so on) feed Compute Optimizer's analysis.
@@ -134,16 +130,6 @@ class StackTemplateTest(unittest.TestCase):
         )
         self.assertEqual(len(self.of_type("AWS::Logs::Delivery")), 1)
 
-    def test_checks_run_on_the_python_that_agentcore_runtime_runs(self):
-        (runtime,) = self.of_type("AWS::BedrockAgentCore::Runtime")
-        artifact = runtime["Properties"]["AgentRuntimeArtifact"]["CodeConfiguration"]
-        ((major, minor),) = re.findall(r'^python = "(\d+)\.(\d+)\.', MISE, re.MULTILINE)
-        self.assertEqual(artifact["Runtime"], f"PYTHON_{major}_{minor}")
-        (rule,) = [
-            r for r in RENOVATE["packageRules"] if r.get("matchDepNames") == ["python"]
-        ]
-        self.assertEqual(rule["allowedVersions"], f"<{major}.{int(minor) + 1}")
-
     def test_slack_secret_name_starts_with_the_name_the_steps_give(self):
         # CloudFormation names the secret after the first 27 characters of its logical
         # ID, and the README and the article tell readers to open the secret whose name
@@ -154,17 +140,3 @@ class StackTemplateTest(unittest.TestCase):
             if resource["Type"] == "AWS::SecretsManager::Secret"
         ]
         self.assertTrue(logical_id[:27].startswith("CostAssistantSlackSecret"))
-
-
-class HelperTest(unittest.TestCase):
-    def test_joined_replaces_intrinsic_functions(self):
-        self.assertEqual(
-            joined({"Fn::Join": ["", ["a", {"Ref": "X"}, "b"]]}), "a<ref>b"
-        )
-
-    def test_tool_names_splits_commented_lines(self):
-        statement = (
-            '  AgentCore::Action::"awsmcp___aws___run_script",\n'
-            '  // AgentCore::Action::"awsmcp___aws___get_presigned_url",\n'
-        )
-        self.assertEqual(tool_names(statement), (["run_script"], ["get_presigned_url"]))

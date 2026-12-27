@@ -11,12 +11,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pip-licenses==6.0.2"]
+dev = ["footfault==0.18.0", "pip-licenses==6.0.2"]
 
 [tool.uv]
 exclude-newer = "1 day"
-# strands-agents gets no cooldown, so its updates land as soon as they are released.
-exclude-newer-package = { strands-agents = "0 days" }
+# strands-agents and footfault get no cooldown, so their updates land as soon as they
+# are released.
+exclude-newer-package = { strands-agents = "0 days", footfault = "0 days" }
 
 [tool.uv.audit]
 # Check the locked packages against OSV malware advisories before any sync
