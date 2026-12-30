@@ -17,6 +17,12 @@
       "matchManagers": ["mise"],
       "matchDepNames": ["python"],
       "allowedVersions": "<3.15"
+    },
+    {
+      "description": "npm 12 fails with EALLOWREMOTE when it updates only the lockfile for aws-cdk-lib, which bundles its dependencies. Remove this rule once an npm release includes the fix in https://github.com/npm/cli/pull/9819.",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["npm"],
+      "allowedVersions": "<12"
     }
   ]
 }
