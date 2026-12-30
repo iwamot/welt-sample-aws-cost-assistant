@@ -106,7 +106,7 @@ To ask a follow-up question, reply in the same thread; you don't need to mention
 ./validate.sh
 ```
 
-The script uses [mise](https://mise.jdx.dev/) to install the pinned tools, including the Python version that AgentCore Runtime runs. It audits the dependencies and checks their licenses, lints and type-checks the code, synthesizes the stack with a placeholder account ID, which needs no AWS credentials, and runs the tests. The tests cover how the agent builds its system prompt and lists the Gateway's tools, and check the synthesized template for the Cedar policy's tools, the policy engine's ENFORCE mode, the IAM permissions of the Gateway and the agent, and the delivery of the Gateway's logs.
+The script uses [mise](https://mise.jdx.dev/) to install the pinned tools, including the Python version that AgentCore Runtime runs. It audits the dependencies and checks their licenses, lints and type-checks the code, synthesizes the stack with a placeholder account ID, which needs no AWS credentials, and runs the tests. One starts the agent and asks it a question; the model and the Gateway that the agent calls there are fake, so it makes no Bedrock calls. The others check in the synthesized template what the agent is allowed to do: the Cedar policy's tools, the policy engine's ENFORCE mode, and the IAM permissions of the Gateway and the agent.
 
 To run the agent's test on Python 3.12 or 3.13, which AgentCore Runtime and the dependencies also support, set the version for `uv`:
 

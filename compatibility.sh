@@ -13,7 +13,7 @@ mise install aqua:astral-sh/uv
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv-compat/${UV_PYTHON:-default}"
 
 uv sync --project app/agent --locked
-# The test imports app/agent/main.py, so it also catches a dependency or syntax
-# that the version under test doesn't support. The stack template tests need
+# The test runs app/agent/main.py, so it also catches a dependency or syntax
+# that the version under test doesn't support. The permission tests need
 # `cdk synth`, which validate.sh runs once.
-uv run --project app/agent --no-sync python -m unittest discover -s tests -p test_cost_assistant.py
+uv run --project app/agent --no-sync python -m unittest discover -s tests -p test_agent_e2e.py

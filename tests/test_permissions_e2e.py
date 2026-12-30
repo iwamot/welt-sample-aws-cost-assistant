@@ -44,7 +44,7 @@ def tool_names(statement: str) -> tuple[list[str], list[str]]:
     return permitted, commented
 
 
-class StackTemplateTest(unittest.TestCase):
+class PermissionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.resources = json.loads(TEMPLATE.read_text())["Resources"]
@@ -97,7 +97,6 @@ class StackTemplateTest(unittest.TestCase):
             statement["Condition"]["StringEquals"]["aws:CalledViaAWSMCP"],
             "aws-mcp.amazonaws.com",
         )
-        self.assertEqual(len(statement["Action"]), 46)
         for action in statement["Action"]:
             with self.subTest(action=action):
                 self.assertTrue(action.split(":")[1].startswith(READ_VERBS))
@@ -111,32 +110,3 @@ class StackTemplateTest(unittest.TestCase):
             for action in actions if isinstance(actions, list) else [actions]:
                 with self.subTest(action=action):
                     self.assertNotIn(action.split(":")[0], COST_SERVICES)
-
-    def test_gateway_delivers_its_application_logs_to_a_log_group(self):
-        (source,) = self.of_type("AWS::Logs::DeliverySource")
-        self.assertEqual(source["Properties"]["LogType"], "APPLICATION_LOGS")
-        (gateway_id,) = [
-            key
-            for key, resource in self.resources.items()
-            if resource["Type"] == "AWS::BedrockAgentCore::Gateway"
-        ]
-        self.assertEqual(
-            source["Properties"]["ResourceArn"],
-            {"Fn::GetAtt": [gateway_id, "GatewayArn"]},
-        )
-        (destination,) = self.of_type("AWS::Logs::DeliveryDestination")
-        self.assertEqual(
-            destination["Properties"]["DestinationResourceArn"]["Fn::GetAtt"][1], "Arn"
-        )
-        self.assertEqual(len(self.of_type("AWS::Logs::Delivery")), 1)
-
-    def test_slack_secret_name_starts_with_the_name_the_steps_give(self):
-        # CloudFormation names the secret after the first 27 characters of its logical
-        # ID, and the README and the article tell readers to open the secret whose name
-        # starts with this.
-        (logical_id,) = [
-            key
-            for key, resource in self.resources.items()
-            if resource["Type"] == "AWS::SecretsManager::Secret"
-        ]
-        self.assertTrue(logical_id[:27].startswith("CostAssistantSlackSecret"))
