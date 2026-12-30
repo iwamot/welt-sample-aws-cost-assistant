@@ -1118,6 +1118,51 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
+[[tools.npm]]
+version = "11.21.3"
+backend = "aqua:npm/cli"
+specifiers = ["11.21.3"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
+
+[tools.npm."platforms.linux-arm64"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.linux-arm64-musl"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.linux-x64"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.linux-x64-baseline"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.linux-x64-musl"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.macos-arm64"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.macos-x64"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
+[tools.npm."platforms.macos-x64-baseline"]
+checksum = "sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514"
+url = "https://registry.npmjs.org/npm/-/npm-11.21.3.tgz"
+
 [[tools.python]]
 version = "3.14.11"
 backend = "core:python"
