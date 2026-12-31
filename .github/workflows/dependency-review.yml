@@ -14,3 +14,7 @@ jobs:
       group: ${{ github.workflow }}-${{ github.job }}-${{ github.event.pull_request.number }}
       cancel-in-progress: true
     uses: iwamot/workflows/.github/workflows/dependency-review.yml@01c3ae864f2d3e128d1c51f05a00291266471890 # v8.27.1
+    with:
+      # Bundled in aws-cdk-lib. Remove each one together with its entry in
+      # agentcore/cdk/osv-scanner.toml.
+      allow-ghsas: GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g
