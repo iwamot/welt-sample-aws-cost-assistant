@@ -20,5 +20,5 @@ biome = "2.6.12"
 
 [task_config]
 includes = [
-  "git::https://github.com/iwamot/mise-tasks.git//.mise/tasks?ref=v3.9.0",
+  "git::https://github.com/iwamot/mise-tasks.git//.mise/tasks?ref=v3.9.1",
 ]
