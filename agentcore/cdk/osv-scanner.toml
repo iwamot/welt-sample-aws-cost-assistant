@@ -2,3 +2,9 @@
 [[IgnoredVulns]]
 id = "GHSA-p9q2-3w37-w9wr"
 reason = "minimatch is bundled in aws-cdk-lib, and no aws-cdk-lib release bundles 11.0.25 or later yet"
+
+# Remove this once aws-cdk-lib bundles minimatch 11.0.23 or later and
+# @isaacs/nonrecursive-glob-match 1.1.11 or later.
+[[IgnoredVulns]]
+id = "GHSA-69rp-mmxg-f33g"
+reason = "both packages are bundled in aws-cdk-lib, and no aws-cdk-lib release bundles the fixed versions yet"
